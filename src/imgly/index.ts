@@ -31,10 +31,12 @@ import {
 // Configuration and plugins
 import { VideoEditorConfig } from '../../video-editor/plugin';
 import { setupBackgroundRemovalPlugin } from './plugins/background-removal';
+import { setupAutoExtendAudio } from './plugins/auto-extend-audio';
 
 // Re-export for external use
 export { VideoEditorConfig } from '../../video-editor/plugin';
 export { setupBackgroundRemovalPlugin } from './plugins/background-removal';
+export { setupAutoExtendAudio } from './plugins/auto-extend-audio';
 
 /**
  * Initialize the CE.SDK Video Editor with a complete configuration.
@@ -72,6 +74,15 @@ export async function initVideoEditor(cesdk: CreativeEditorSDK) {
   // Setup AI-powered background removal
   // Requires: npm install @imgly/background-removal onnxruntime-web
   setupBackgroundRemovalPlugin(cesdk);
+
+  // ============================================================================
+  // Auto-Extend Audio Plugin
+  // ============================================================================
+
+  // When a new clip is added, stretch every audio block to match the page's
+  // total duration (with looping enabled so short music fills the timeline).
+  // See `./plugins/auto-extend-audio.ts` for details and tuning.
+  setupAutoExtendAudio(cesdk);
 
   // ============================================================================
   // Asset Source Plugins

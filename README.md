@@ -1,10 +1,16 @@
-# Video Editor Starter Kit
+# Video Editor Starter Kit — Auto-Extend Audio Demo
 
-Create and edit videos for your web app — trim clips, add text, apply transitions, and export to MP4. Built with [CE.SDK](https://img.ly/creative-sdk) by [IMG.LY](https://img.ly), runs entirely in the browser with no server dependencies.
+This is a fork of the official [CE.SDK Video Editor starter kit](https://github.com/imgly/starterkit-video-editor-ts-web) with one addition: a small plugin that **auto-extends every audio block to match the page's total duration** whenever a new clip is added (or anything else changes the timeline length).
 
-<p>
-  <a href="https://img.ly/docs/cesdk/js/starterkits/video-editor-e1nlor/">Documentation</a>
-</p>
+The plugin lives in [`src/imgly/plugins/auto-extend-audio.ts`](src/imgly/plugins/auto-extend-audio.ts) — about 50 lines of code. It is wired up in [`src/imgly/index.ts`](src/imgly/index.ts) via `setupAutoExtendAudio(cesdk)`.
+
+## How to verify
+
+1. Open the StackBlitz / run locally.
+2. Add an audio clip from the "Add Audio" panel — it lands at the default 5s duration.
+3. Add or trim video clips on the background track — the audio block automatically grows or shrinks to match the page duration. Looping is enabled, so short music repeats to fill the timeline.
+
+To opt-out for voiceovers or sound effects, tag those blocks at insertion time (e.g. via `engine.block.setMetadata`) and skip them in the `forEach` loop inside the plugin.
 
 ![Video Editor starter kit showing a video editing interface with timeline](./hero.webp)
 
